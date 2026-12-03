@@ -1,0 +1,75 @@
+name: Build & Publish Windows Release
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish a GitHub pre-release after successful build'
+        type: boolean
+        default: true
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: read
+concurrency:
+  group: m-player-windows-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          architecture: x64
+          cache: pip
+      - name: Validate version and source
+        id: meta
+        shell: pwsh
+        run: |
+          $version = (Get-Content VERSION -Raw).Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid VERSION' }
+          $tag = "v$version"
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne $tag) { throw 'Tag must match VERSION' }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          python -m py_compile desktop.py web_preview.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install build dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build Windows x64 executable
+        run: python -m PyInstaller --noconfirm --clean --windowed --onedir --name MPlayer --icon assets/m-player.ico --hidden-import vlc desktop.py
+      - name: Package portable build and web preview
+        shell: pwsh
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          if (!(Test-Path dist/MPlayer/MPlayer.exe)) { throw 'Executable missing' }
+          Copy-Item Register-DefaultPlayer.ps1 dist/MPlayer/
+          Copy-Item docs/Windows-Quick-Start.txt dist/MPlayer/README.txt
+          Copy-Item docs/Third-Party.md dist/MPlayer/
+          New-Item -ItemType Directory -Force release | Out-Null
+          Compress-Archive -Path dist/MPlayer -DestinationPath "release/M-Player-$env:TAG-Windows-x64.zip"
+          Copy-Item index.html "release/M-Player-$env:TAG-Web.html"
+          Get-ChildItem release -File | ForEach-Object { "$( (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() )  $($_.Name)" } | Set-Content release/SHA256SUMS.txt -Encoding ascii
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v5
+        with:
+          name: M-Player-${{ steps.meta.outputs.tag }}-release
+          path: release/*
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Publish GitHub pre-release
+        if: github.ref_type == 'tag' || inputs.publish == true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          $files = @(Get-ChildItem release -File | ForEach-Object { $_.FullName })
+          gh release create $env:TAG @files --target $env:GITHUB_SHA --title "M Player $env:TAG | Advanced Playback" --notes-file docs/Release-Notes.md --prerelease
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
