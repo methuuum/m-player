@@ -1,22 +1,19 @@
-# M Player v0.5.0 — Unified Desktop Edition
+# M Player v0.6.0 — Cinema Controls Edition
 
-**Your media. Your way.**
-
-M Player joins the M app family with a consistent desktop experience inspired by M Capture.
+**More screen. Less distraction.**
 
 ## What's new
 
-- Native Windows title bar with minimize, maximize and close controls.
-- Unified toolbar with app icon, name, version, Compact and Settings.
-- Original purple M mark across splash, header, About and Windows installer/app icons.
-- Retained playback controls, timeline preview, equalizer, subtitles and playlists.
-- Lightweight Tauri 2 + Rust build; no VLC integration or standalone HTML release asset.
+- Removed the large branding header to maximize the video area.
+- Settings and Compact are now available in the slim desktop toolbar.
+- Lock/unlock button immediately after playback speed: lock for persistent controls; unlock for auto-hide after three seconds.
+- Move the mouse to reveal controls again. Seeking and keyboard interaction keep controls accessible.
+- Fullscreen automatically hides the complete playback bar and cursor, regardless of the windowed lock setting.
+- Preserved original M Player icon, Tauri 2 + Rust shell, playback, subtitles, equalizer and playlist features.
 
 ## Installation
 
-Download the Windows x64 setup EXE and verify its SHA-256 checksum. Run the installer and launch M Player from the Start menu.
-
-Windows runtime verification and installer size measurement are pending. Supported media depends on WebView2, system codecs and hardware; restricted online videos may not play. Setup is unsigned and may download WebView2 when missing.
+Download the Windows x64 setup executable and verify SHA-256. No standalone HTML asset. Playback depends on WebView2 codecs; provider embeds have their own controls and cursor behavior.
 
 **M App Family — One identity. Multiple possibilities.**
 

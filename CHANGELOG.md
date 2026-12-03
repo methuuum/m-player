@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0 — Cinema Controls Edition
+
+- Removed the large identity header; retained native title bar and moved Settings and Compact into the slim menu toolbar.
+- Added a lock/unlock icon immediately after playback speed.
+- Unlocked local playback controls hide after 3 seconds of inactivity; movement reveals them without interrupting playback.
+- Fullscreen uses the complete playback bar, automatically hides controls and cursor, and restores the previous lock setting on exit.
+- Added dedicated JavaScript visibility controller, CSS transitions and automated policy tests.
+
 ## v0.5.0 — Unified Desktop Edition
 
 - Native Windows title bar with OS window controls, matching M Capture.

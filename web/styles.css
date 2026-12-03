@@ -29,3 +29,28 @@ body{user-select:none;-webkit-user-select:none}input,textarea,.tracktitle,.item-
 /* Narrow desktop windows keep the playlist in a separate column, not over the video. */
 @media(max-width:620px){body:not(.mini) .layout:not(.hide-list){grid-template-columns:minmax(0,1fr) 180px}body:not(.mini) .layout:not(.hide-list) .side{display:flex;height:auto;min-height:0}body:not(.mini) .layout.hide-list{grid-template-columns:minmax(0,1fr)}.side-head{padding:10px 8px}.side-foot{padding:6px}.side-foot .icon{width:27px}.controls{flex-wrap:wrap}}
 .desktop-menu{z-index:6}
+
+/* v0.6: video-first desktop shell. No identity header in M Player. */
+.app,.native .app{grid-template-rows:40px minmax(0,1fr) 26px}
+.mini .app,.native.mini .app{grid-template-rows:40px minmax(0,1fr)}
+.mini .desktop-menu{display:flex}
+.desktop-menu{padding:0 14px;gap:3px;background:var(--panel)}
+.quick-actions .menu-compact{display:inline-flex;align-items:center;gap:5px}
+.menu-compact svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+.quick-actions .menu-settings{width:32px;height:32px;border:1px solid var(--line);margin-left:2px}
+.quick-actions .menu-settings svg{width:18px;height:18px}
+.main{position:relative}
+.playerbar{transition:opacity .18s ease,transform .18s ease;z-index:5}
+.playerbar .control-lock{color:var(--muted)}
+.playerbar .control-lock.on{color:var(--accent)}
+.main.controls-floating>.playerbar{position:absolute;bottom:0;left:0;right:0;background:var(--panel);box-shadow:0 -5px 24px #0005}
+.playerbar.controls-hidden{opacity:0;transform:translateY(10px);pointer-events:none;visibility:hidden}
+.stage:fullscreen>.playerbar{position:absolute;bottom:18px;left:18px;right:18px;max-width:1600px;margin-inline:auto;color:#f4f5ff;background:#141622e8;border-color:#ffffff26;box-shadow:0 8px 32px #0007;z-index:6}
+.stage:fullscreen>.playerbar .control-lock{display:none}
+.stage:fullscreen .fullscreen-controls{display:none}
+.stage:fullscreen.controls-idle:not(.embedded),.stage:fullscreen.controls-idle:not(.embedded) video{cursor:none}
+.stage:fullscreen.controls-idle .subtitle{bottom:8%}
+.stage:fullscreen:not(.controls-idle) .subtitle{bottom:18%}
+.stage:fullscreen>.playerbar .times{color:#a7a9bd}
+@media(max-width:620px){.app,.native .app{grid-template-rows:36px minmax(0,1fr) 24px}.mini .app,.native.mini .app{grid-template-rows:36px minmax(0,1fr)}.desktop-menu{padding:0 5px;gap:0}.desktop-menu summary{padding:4px 6px}.quick-actions{gap:3px}.quick-actions .menu-compact{display:inline-flex;padding:4px 6px}.menu-compact span{display:none}.quick-actions .menu-settings{width:29px;height:29px}.stage:fullscreen>.playerbar{left:8px;right:8px;bottom:8px}}
+@media(prefers-reduced-motion:reduce){.playerbar{transition:none}}

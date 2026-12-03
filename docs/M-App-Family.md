@@ -10,3 +10,6 @@ Use this design for future M desktop apps, including M Capture and M Player.
 - **Release:** versioned source, changelog, consistent README, GitHub Actions Windows installer and checksum. Publish a normal Latest release when requested. Do not distribute standalone HTML as an end-user asset for desktop-only apps.
 
 Reference implementation: `web/index.html` toolbar, the M family CSS block in `web/styles.css`, and the Tauri configuration in `src-tauri/tauri.conf.json`.
+
+## Media-player exception (v0.6.0)
+M Player uses a slim desktop menu instead of a large identity header to maximize video area. Retain the native title bar, original app icon, shared styling, Compact and Settings. Other M apps may retain their full identity header.

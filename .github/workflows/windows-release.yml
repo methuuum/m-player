@@ -43,7 +43,10 @@ jobs:
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$v") { throw 'Tag mismatch' }
           "tag=v$v" >> $env:GITHUB_OUTPUT
       - name: Check JavaScript syntax
-        run: node --check web/player.js
+        run: |
+          node --check web/player.js
+          node --check web/controls.js
+          node --test tests/controls.test.cjs
       - name: Install Tauri CLI
         run: npm install --no-audit --no-fund
       - name: Build lightweight NSIS installer
@@ -73,5 +76,5 @@ jobs:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
           $files = @(Get-ChildItem release -File | ForEach-Object { $_.FullName })
-          gh release create $env:TAG @files --target $env:GITHUB_SHA --title "M Player $env:TAG | Unified Desktop Edition" --notes-file docs/Release-Notes.md --latest --prerelease=false --draft=false
+          gh release create $env:TAG @files --target $env:GITHUB_SHA --title "M Player $env:TAG | Cinema Controls Edition" --notes-file docs/Release-Notes.md --latest --prerelease=false --draft=false
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

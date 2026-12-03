@@ -3,7 +3,7 @@
   <h1>M Player</h1>
   <p><strong>Your media. Your way.</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.5.0-9b8bff?style=for-the-badge" alt="Version" />
+    <img src="https://img.shields.io/badge/version-0.6.0-9b8bff?style=for-the-badge" alt="Version" />
     <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri" />
     <img src="https://img.shields.io/badge/Rust-native-ED6A37?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
     <img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows" />
@@ -15,15 +15,15 @@
 
 ## Built for the desktop
 
-A lightweight Windows media player with a premium glass-inspired design, desktop menu bar, native window controls and a Rust-powered Tauri shell. Version 0.5.0 introduces the shared M app family toolbar, an actual Windows title bar and a unified app icon matching the original M Player taskbar mark. External player integration and standalone HTML release remain removed. The HTML, CSS and JavaScript frontend is embedded in the Tauri executable.
+A lightweight Windows media player with a premium glass-inspired design, desktop menu bar, native window controls and a Rust-powered Tauri shell. Version 0.6.0 removes the large branding header to prioritize video. The native Windows title bar and a slim desktop toolbar retain the original M Player identity. External player integration and standalone HTML release remain removed. The HTML, CSS and JavaScript frontend is embedded in the Tauri executable.
 
 <img src="assets/m-player.png" alt="Original M Player app icon" width="80" />
 
-The native Windows title bar and updated toolbar will appear in the installed application. A new runtime screenshot is pending Windows verification.
+The new slim toolbar includes Compact and Settings. Lock the playback bar to keep it visible, or unlock it to auto-hide after three seconds of inactivity. Mouse movement reveals it. Fullscreen always auto-hides its controls.
 
 ## The M app family
 
-M Player and M Capture share a desktop identity: native window chrome, dark premium toolbar, app-specific M mark, app name and version, and Compact / Settings controls. See [family design guide](docs/M-App-Family.md) for future applications.
+M Player and M Capture share a desktop identity: native window chrome, dark premium toolbar, app-specific M mark, app-specific styling and Compact / Settings controls; M Player uses a slim video-first toolbar. See [family design guide](docs/M-App-Family.md) for future applications.
 
 ## Features
 
@@ -33,7 +33,7 @@ M Player and M Capture share a desktop identity: native window chrome, dark prem
 | Timeline preview | Hover thumbnails for seekable supported media |
 | Sound | 10-band equalizer and presets for local media |
 | Library | Playlist, recent history and resume positions |
-| Playback controls | Speed, shuffle, repeat, fullscreen, picture-in-picture |
+| Playback controls | Speed, shuffle, repeat, fullscreen, picture-in-picture, lockable 3-second auto-hide |
 | Subtitles | SRT / VTT, subtitle delay |
 | Picture | Brightness, contrast, saturation, screenshots |
 | Online media | Direct HTTP(S) media and supported YouTube/Facebook embeds |
@@ -45,7 +45,7 @@ M Player and M Capture share a desktop identity: native window chrome, dark prem
 ## Install
 
 1. Open [Latest release](../../releases/latest).
-2. Download `M-Player-v0.5.0-Windows-x64-Setup.exe`.
+2. Download `M-Player-v0.6.0-Windows-x64-Setup.exe`.
 3. Verify the checksum in `SHA256SUMS.txt` and run the installer.
 4. Launch M Player from the Start menu. Choose media through File → Open files.
 5. To choose M Player as your default, use Windows Settings → Apps → Default apps. The installer registers supported associations without overriding user preferences.
@@ -69,6 +69,7 @@ web/
   index.html       Application layout
   styles.css       Interface and theme
   player.js        Playback and desktop controls
+  controls.js      Playback bar visibility controller
 src-tauri/
   src/main.rs      Rust backend and native integration
   tauri.conf.json  Windows packaging and app configuration
@@ -83,7 +84,8 @@ The workflow builds the x64 NSIS installer, generates its SHA-256 checksum and p
 
 | Version | Edition |
 |---|---|
-| **0.5.0** | **Unified Desktop Edition — M family toolbar and consistent app icon** |
+| **0.6.0** | **Cinema Controls Edition — slim toolbar, lock and auto-hide** |
+| 0.5.0 | Unified Desktop Edition — M family toolbar and consistent app icon |
 | 0.4.0 | Desktop Edition — separated UI source, desktop menus, EXE-only releases |
 | 0.3.0 | Lightweight Tauri Edition |
 | 0.2.0 | Advanced Playback |
