@@ -6,10 +6,6 @@ on:
         description: Publish release after a successful build
         type: boolean
         default: true
-      stable:
-        description: Mark as stable (only after Windows testing)
-        type: boolean
-        default: false
   push:
     tags: ['v*']
 permissions:
@@ -44,6 +40,8 @@ jobs:
           if ($v -notmatch '^\d+\.\d+\.\d+$' -or $cfg.version -ne $v -or $pkg.version -ne $v) { throw 'Version mismatch' }
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$v") { throw 'Tag mismatch' }
           "tag=v$v" >> $env:GITHUB_OUTPUT
+      - name: Check JavaScript syntax
+        run: node --check web/player.js
       - name: Install Tauri CLI
         run: npm install --no-audit --no-fund
       - name: Build lightweight NSIS installer
@@ -57,7 +55,6 @@ jobs:
           if ($setups.Count -ne 1) { throw 'Expected exactly one NSIS installer' }
           New-Item -ItemType Directory -Force release | Out-Null
           Copy-Item $setups[0].FullName "release/M-Player-$env:TAG-Windows-x64-Setup.exe"
-          Copy-Item web/index.html "release/M-Player-$env:TAG-Web.html"
           Get-ChildItem release -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)" } | Set-Content release/SHA256SUMS.txt -Encoding ascii
           Get-ChildItem release | Select-Object Name,Length | Format-Table
       - uses: actions/upload-artifact@v4
@@ -67,15 +64,12 @@ jobs:
           if-no-files-found: error
           compression-level: 0
       - name: Publish release
-        if: github.ref_type == 'tag' || inputs.publish == true
+        if: github.ref_type == 'tag' || (github.ref == 'refs/heads/main' && inputs.publish == true)
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.meta.outputs.tag }}
-          STABLE: ${{ inputs.stable }}
         run: |
           $files = @(Get-ChildItem release -File | ForEach-Object { $_.FullName })
-          $flags = @()
-          if ($env:STABLE -ne 'true') { $flags += '--prerelease' }
-          gh release create $env:TAG @files --target $env:GITHUB_SHA --title "M Player $env:TAG | Lightweight Tauri Edition" --notes-file docs/Release-Notes.md @flags
+          gh release create $env:TAG @files --target $env:GITHUB_SHA --title "M Player $env:TAG | Desktop Edition" --notes-file docs/Release-Notes.md --latest --prerelease=false --draft=false
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
