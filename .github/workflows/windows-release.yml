@@ -8,6 +8,8 @@ on:
         default: true
   push:
     tags: ['v*']
+    branches: [main]
+    paths: [VERSION]
 permissions:
   contents: read
 concurrency:
@@ -64,12 +66,12 @@ jobs:
           if-no-files-found: error
           compression-level: 0
       - name: Publish release
-        if: github.ref_type == 'tag' || (github.ref == 'refs/heads/main' && inputs.publish == true)
+        if: github.ref_type == 'tag' || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish == true))
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
           $files = @(Get-ChildItem release -File | ForEach-Object { $_.FullName })
-          gh release create $env:TAG @files --target $env:GITHUB_SHA --title "M Player $env:TAG | Desktop Edition" --notes-file docs/Release-Notes.md --latest --prerelease=false --draft=false
+          gh release create $env:TAG @files --target $env:GITHUB_SHA --title "M Player $env:TAG | Unified Desktop Edition" --notes-file docs/Release-Notes.md --latest --prerelease=false --draft=false
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

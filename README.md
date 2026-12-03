@@ -3,7 +3,7 @@
   <h1>M Player</h1>
   <p><strong>Your media. Your way.</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.4.0-9b8bff?style=for-the-badge" alt="Version" />
+    <img src="https://img.shields.io/badge/version-0.5.0-9b8bff?style=for-the-badge" alt="Version" />
     <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri" />
     <img src="https://img.shields.io/badge/Rust-native-ED6A37?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
     <img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows" />
@@ -15,11 +15,15 @@
 
 ## Built for the desktop
 
-A lightweight Windows media player with a premium glass-inspired design, desktop menu bar, native window controls and a Rust-powered Tauri shell. Version 0.4.0 removes the external player integration and standalone web release. The UI is now organized into separate HTML, CSS and JavaScript source files, embedded in the desktop executable.
+A lightweight Windows media player with a premium glass-inspired design, desktop menu bar, native window controls and a Rust-powered Tauri shell. Version 0.5.0 introduces the shared M app family toolbar, an actual Windows title bar and a unified app icon matching the original M Player taskbar mark. External player integration and standalone HTML release remain removed. The HTML, CSS and JavaScript frontend is embedded in the Tauri executable.
 
-![M Player desktop interface](assets/desktop-preview.png)
+<img src="assets/m-player.png" alt="Original M Player app icon" width="80" />
 
-*Frontend test screenshot; Windows-specific window controls are only active in the installed application.*
+The native Windows title bar and updated toolbar will appear in the installed application. A new runtime screenshot is pending Windows verification.
+
+## The M app family
+
+M Player and M Capture share a desktop identity: native window chrome, dark premium toolbar, app-specific M mark, app name and version, and Compact / Settings controls. See [family design guide](docs/M-App-Family.md) for future applications.
 
 ## Features
 
@@ -33,7 +37,7 @@ A lightweight Windows media player with a premium glass-inspired design, desktop
 | Subtitles | SRT / VTT, subtitle delay |
 | Picture | Brightness, contrast, saturation, screenshots |
 | Online media | Direct HTTP(S) media and supported YouTube/Facebook embeds |
-| Desktop integration | File picker, custom title bar, menus, mini mode, file associations |
+| Desktop integration | File picker, native title bar, menus, mini mode, file associations |
 | Themes | Dark and light |
 
 **Playback limits:** M Player uses the system WebView2 media engine. MKV, AVI, HEVC, multiple audio tracks and 4K depend on codecs, hardware and WebView2 support. There is no external player fallback and no bundled native decoder. Protected or restricted online videos may not play; the original source link is available when applicable. Hardware acceleration is managed by the system runtime.
@@ -41,7 +45,7 @@ A lightweight Windows media player with a premium glass-inspired design, desktop
 ## Install
 
 1. Open [Latest release](../../releases/latest).
-2. Download `M-Player-v0.4.0-Windows-x64-Setup.exe`.
+2. Download `M-Player-v0.5.0-Windows-x64-Setup.exe`.
 3. Verify the checksum in `SHA256SUMS.txt` and run the installer.
 4. Launch M Player from the Start menu. Choose media through File → Open files.
 5. To choose M Player as your default, use Windows Settings → Apps → Default apps. The installer registers supported associations without overriding user preferences.
@@ -79,7 +83,8 @@ The workflow builds the x64 NSIS installer, generates its SHA-256 checksum and p
 
 | Version | Edition |
 |---|---|
-| **0.4.0** | **Desktop Edition — separated UI source, desktop menus, EXE-only releases** |
+| **0.5.0** | **Unified Desktop Edition — M family toolbar and consistent app icon** |
+| 0.4.0 | Desktop Edition — separated UI source, desktop menus, EXE-only releases |
 | 0.3.0 | Lightweight Tauri Edition |
 | 0.2.0 | Advanced Playback |
 | 0.1.0 | Initial Player |
