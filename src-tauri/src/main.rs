@@ -34,13 +34,6 @@ fn default_apps() -> Result<(), String> {
     #[cfg(windows)] { Command::new("explorer.exe").arg("ms-settings:defaultapps").spawn().map(|_| ()).map_err(|e| e.to_string()) }
     #[cfg(not(windows))] { Err("Windows only".into()) }
 }
-#[tauri::command]
-fn launch_vlc(app: tauri::AppHandle, source: String, hardware: bool) -> Result<(), String> {
-    let p = Path::new(&source);
-    if !web_url(&source) && !(p.is_absolute() && app.asset_protocol_scope().is_allowed(p) && valid_media(p)) { return Err("Select an authorized media file or HTTP(S) URL first".into()); }
-    let vlc = ["ProgramW6432","ProgramFiles","ProgramFiles(x86)"].into_iter().filter_map(std::env::var_os).map(|root| PathBuf::from(root).join("VideoLAN").join("VLC").join("vlc.exe")).find(|p| p.is_file()).ok_or("Install VLC from videolan.org in the standard location first")?;
-    Command::new(vlc).arg(if hardware { "--avcodec-hw=any" } else { "--avcodec-hw=none" }).arg("--").arg(source).spawn().map(|_| ()).map_err(|e| e.to_string())
-}
 fn main() {
     tauri::Builder::default().plugin(tauri_plugin_dialog::init()).plugin(tauri_plugin_opener::init())
       .setup(|app| {
@@ -51,6 +44,6 @@ fn main() {
         }
         app.manage(Startup(Mutex::new(paths))); Ok(())
       })
-      .invoke_handler(tauri::generate_handler![startup_files,media_items,open_source,default_apps,launch_vlc])
+      .invoke_handler(tauri::generate_handler![startup_files,media_items,open_source,default_apps])
       .run(tauri::generate_context!()).expect("Failed to start M Player");
 }

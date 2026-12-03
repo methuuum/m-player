@@ -1,8 +1,10 @@
-# Publish M Player
+# Publish M Player v0.4.0
 
-1. Back up the previous release source. In the existing repo, replace the old files with this project; remove the old Python workflow and Python build scripts. The new workflow has the same path, `.github/workflows/windows-release.yml`.
-2. Use Git (recommended, including hidden files): from the extracted project, `git init`, `git add .`, `git commit -m "Release M Player v0.3.0 - Lightweight Tauri Edition"`. If updating an existing repo, clone it first, copy the project files, remove obsolete files, and commit on its main branch. Do not overwrite existing history.
-3. Review all source, history, releases, and secrets. In GitHub: Settings → General → Danger Zone → Change repository visibility → Make public. For a new repo, select Public on creation. Do not expose private files or old sensitive commits.
-4. Actions → Build & Publish Tauri Windows Release → Run workflow. Leave `publish` checked; leave `stable` unchecked for the first test. GitHub Actions publishes a publicly accessible pre-release on a public repository. The alternative trigger is a matching `v0.3.0` tag.
-5. Download the installer from the release or workflow artifact. Test local media, hover preview, EQ, subtitles, mini mode, window buttons, file associations and optional VLC. Check setup size in Assets. If tests succeed, edit the release and uncheck pre-release. Do not rerun publication against an existing tag; for a new build use a new version/tag or remove the previous test release deliberately.
-6. Public URL: `https://github.com/<owner>/<repo>/releases`. The installer is unsigned; signing and updater are not configured.
+1. Back up or clone the existing repository. Replace the old project files with this ZIP, including hidden `.github` files. Remove old Python scripts, obsolete workflows, and the old monolithic frontend if located elsewhere. Preserve `.git` history.
+2. Review all existing files and commits for private data. If the repository is private, use Settings → General → Danger Zone → Change repository visibility → Make public.
+3. Commit to main: `Release M Player v0.4.0 - Desktop Edition`.
+4. Actions → Build & Publish Tauri Windows Release → Run workflow → main → leave Publish enabled. Alternatively push a matching `v0.4.0` tag. Use only one publishing trigger for the same version. Existing releases are not overwritten; increment version for a new build.
+5. The successful build publishes a normal release using `--latest --prerelease=false --draft=false`. The only uploaded custom assets are the setup EXE and SHA256SUMS.txt. GitHub may still display its own generated source archives.
+6. Open Releases → Latest, install and test on Windows. Public visibility is controlled by repository settings; this workflow does not modify repository visibility. Old release assets are not deleted automatically. If you want to remove an old HTML asset, edit that specific old release and delete the asset manually.
+
+Windows test checklist: launch, native file picker, drag-and-drop, playback, hover preview, subtitles, equalizer, mini mode, menu actions, window controls, file associations, default apps, uninstall and installer size. Verify signing and licensing before wider distribution.

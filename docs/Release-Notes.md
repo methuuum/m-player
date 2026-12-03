@@ -1,9 +1,9 @@
-# M Player v0.3.0 — Lightweight Tauri Edition
+# M Player v0.4.0 — Desktop Edition
 
-- Tauri 2 + Rust desktop shell replaces Python/Qt packaging.
-- Small-download NSIS strategy: shared WebView2, no bundled VLC or FFmpeg.
-- Existing player UI, hover timeline preview, local equalizer, subtitles, playlist and settings.
-- Native title bar, file picker, mini window and media file association configuration.
-- Optional VLC fallback launches the separately installed app; embedded native decoding is not included.
+- Desktop File, Playback, View, Tools and Help menus, native window controls and About dialog.
+- Rust and Tauri 2 backend with separate HTML, CSS and JavaScript UI source.
+- External player integration removed; playback stays in M Player where supported.
+- Timeline hover preview, playlist, equalizer, subtitles and mini mode retained.
+- Lightweight NSIS Windows x64 installer and SHA-256 checksum only; no standalone HTML release.
 
-**Test release:** Windows runtime has not been verified. The actual installer size is reported in Assets. Internet may be needed during setup if WebView2 is missing. Installer is unsigned. URL embeds and codecs are provider/system dependent. See README for requirements and limitations.
+Published as a regular Latest release, per distribution configuration. Windows runtime testing and installer-size measurement are still pending. WebView2 system codecs determine playback support; not all media formats or online links will play. Setup is unsigned and may download WebView2 if missing.
