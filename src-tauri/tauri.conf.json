@@ -1,0 +1,86 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "M Player",
+  "version": "0.3.0",
+  "identifier": "com.methumtp.mplayer",
+  "build": {
+    "frontendDist": "../web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "M Player",
+        "width": 1120,
+        "height": 720,
+        "minWidth": 550,
+        "minHeight": 340,
+        "decorations": false,
+        "resizable": true,
+        "dragDropEnabled": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      },
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost https://asset.localhost blob: data:; media-src 'self' asset: http://asset.localhost https://asset.localhost blob: http: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com; connect-src ipc: http://ipc.localhost https://ipc.localhost 'self' http://asset.localhost https://asset.localhost; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "mp4",
+          "m4v",
+          "webm",
+          "mkv",
+          "avi",
+          "mov",
+          "wmv",
+          "mpg",
+          "mpeg",
+          "ts",
+          "m2ts",
+          "flv"
+        ],
+        "name": "M Player Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "mp3",
+          "m4a",
+          "aac",
+          "wav",
+          "flac",
+          "ogg",
+          "opus",
+          "wma"
+        ],
+        "name": "M Player Audio",
+        "role": "Viewer"
+      }
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

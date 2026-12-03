@@ -1,12 +1,8 @@
-# Publish M Player on GitHub
+# Publish M Player
 
-1. Create a repository named `m-player` (private while testing is recommended).
-2. Extract the GitHub-ready ZIP. Upload all files at the root, including `.github/workflows/windows-release.yml` and `.gitignore`. GitHub's browser uploader may omit hidden folders: verify the workflow file is visible, or use Git CLI.
-3. For Git CLI, open the extracted directory in a terminal and run `git init`, `git add .`, `git commit -m "Release M Player v0.2.0"`, `git branch -M main`, `git remote add origin https://github.com/YOUR-USERNAME/m-player.git`, then `git push -u origin main`. For an existing repository use a normal checkout and commit instead of initializing again.
-4. Open Actions → Build & Publish Windows Release → Run workflow. Choose the default branch and leave `publish` enabled for a pre-release. If Actions are disabled, enable them in repository settings. Repository/organization policy must allow the workflow's `contents: write` permission for release publishing.
-5. Check the run log. On success, open Releases → v0.2.0. The portable Windows ZIP, HTML and checksum list should appear. You can also obtain the files from the workflow's Artifacts section.
-6. Test on Windows 10/11 x64 with VLC and optional FFmpeg installed. Only mark the release stable after validation and review third-party redistribution terms.
-
-If rerunning an already published version, disable `publish` to build only, or change VERSION, release notes and README for a new version. The workflow does not replace an existing release.
-
-The workflow packages but does not run playback tests on Windows. No signing or installer is included.
+1. Back up the previous release source. In the existing repo, replace the old files with this project; remove the old Python workflow and Python build scripts. The new workflow has the same path, `.github/workflows/windows-release.yml`.
+2. Use Git (recommended, including hidden files): from the extracted project, `git init`, `git add .`, `git commit -m "Release M Player v0.3.0 - Lightweight Tauri Edition"`. If updating an existing repo, clone it first, copy the project files, remove obsolete files, and commit on its main branch. Do not overwrite existing history.
+3. Review all source, history, releases, and secrets. In GitHub: Settings → General → Danger Zone → Change repository visibility → Make public. For a new repo, select Public on creation. Do not expose private files or old sensitive commits.
+4. Actions → Build & Publish Tauri Windows Release → Run workflow. Leave `publish` checked; leave `stable` unchecked for the first test. GitHub Actions publishes a publicly accessible pre-release on a public repository. The alternative trigger is a matching `v0.3.0` tag.
+5. Download the installer from the release or workflow artifact. Test local media, hover preview, EQ, subtitles, mini mode, window buttons, file associations and optional VLC. Check setup size in Assets. If tests succeed, edit the release and uncheck pre-release. Do not rerun publication against an existing tag; for a new build use a new version/tag or remove the previous test release deliberately.
+6. Public URL: `https://github.com/<owner>/<repo>/releases`. The installer is unsigned; signing and updater are not configured.

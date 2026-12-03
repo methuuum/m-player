@@ -1,111 +1,97 @@
 <div align="center">
   <img src="assets/banner.svg" alt="M Player — Your media. Your way." width="100%" />
-
   <h1>M Player</h1>
-  <p><strong>A modern media player for your everyday entertainment.</strong></p>
+  <p><strong>Less weight. More entertainment.</strong></p>
   <p>
-    <img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-9b8bff?style=for-the-badge" />
-    <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge&logo=windows&logoColor=white" />
-    <img alt="Development pre-release" src="https://img.shields.io/badge/status-pre--release-f678ae?style=for-the-badge" />
-    <img alt="VLC engine" src="https://img.shields.io/badge/engine-VLC-FF8800?style=for-the-badge&logo=vlcmediaplayer&logoColor=white" />
+    <img src="https://img.shields.io/badge/version-0.3.0-9b8bff?style=for-the-badge" alt="Version" />
+    <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri" />
+    <img src="https://img.shields.io/badge/Rust-native-ED6A37?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
+    <img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows" />
   </p>
-  <p><a href="../../releases"><strong>Download</strong></a> · <a href="#features">Features</a> · <a href="#getting-started">Getting started</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="../../issues">Feedback</a></p>
+  <p><a href="../../releases"><strong>Download M Player</strong></a> · <a href="#features">Features</a> · <a href="#build-from-source">Build</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="../../issues">Feedback</a></p>
 </div>
 
 ---
 
-## Overview
+## A new lightweight desktop experience
 
-**M Player** brings a glass-inspired media interface, local playback, timeline thumbnails and customizable audio controls into a single project. Choose the lightweight browser preview or the experimental Windows native player powered by VLC.
+M Player combines a glass-inspired interface, local media playback, timeline previews and audio controls with a compact Tauri 2 desktop shell. Version 0.3.0 replaces the previous Python/PySide6/PyInstaller packaging with Rust and Windows' shared WebView2 runtime. No Python runtime, Qt, VLC or FFmpeg binaries are shipped in the installer.
 
-> **Development pre-release:** the web and native players are separate implementations. The native build is not yet Windows-runtime validated and does not include every web feature.
+> **Development preview:** Windows build and runtime testing are pending. The Tauri player uses WebView2 playback, not embedded libVLC. Optional installed VLC opens in a separate window. Exact installer size will be known after building.
 
-## Web preview
+![M Player interface](assets/web-preview.png)
 
-![M Player v0.2.0 browser interface](assets/web-preview.png)
-
-*Actual browser UI captured from the included HTML preview.*
+*Screenshot of the inherited v0.2.0 browser UI; the Tauri edition adds native controls.*
 
 ## Features
 
-| Capability | Browser preview | Windows native prototype |
-| :--- | :---: | :---: |
-| Local video and audio | ✓ | ✓ |
-| Timeline hover thumbnails | ✓ | Optional FFmpeg; local files |
-| Direct HTTP(S) media | Browser codecs | VLC-supported streams |
-| YouTube / Facebook | Provider embeds | Opens external browser |
-| MKV / AVI / HEVC / 4K | Codec dependent | VLC / hardware dependent |
-| 10-band audio equalizer | Local media | VLC audio engine |
-| Multiple audio tracks | Browser API dependent | VLC track selector |
-| Compact mode | In-page / PiP | Always-on-top window |
-| Custom window title bar | — | ✓ |
-| Hardware-decoding setting | — | Restart required |
-| Default player registration | — | Optional script |
-| Themes, history, subtitles, playback speed, screenshots | ✓ | Not yet ported |
+| Capability | Tauri edition |
+|---|---|
+| Local video and audio, playlist, history, resume | WebView2-supported codecs |
+| Timeline hover thumbnails | Supported, seekable media |
+| 10-band equalizer, presets | Local playback |
+| SRT / VTT subtitles, video filters, screenshot | In-player, subject to media support |
+| Dark/light themes, shuffle, repeat, speed | In-player |
+| Direct HTTP(S) media | Codec / server dependent |
+| YouTube / Facebook | Provider embeds; external browser fallback |
+| Native open dialog, custom title bar | Implemented; Windows testing pending |
+| Mini mode | Native resizing and always-on-top; testing pending |
+| Default media file associations | NSIS registration; choose manually in Windows Settings |
+| MKV / AVI / HEVC / 4K | System codecs or optional external VLC; no blanket guarantee |
+| Multiple audio tracks | WebView API dependent; external VLC for broader support |
+| Hardware acceleration | WebView2 automatic; VLC launch toggle |
+| Integrated libVLC / FFmpeg engine | Not included in this edition |
 
-## Getting started
+## Install
 
-### Windows 10 / 11 (64-bit)
+1. Open [Releases](../../releases) and select **v0.3.0**.
+2. Download `M-Player-v0.3.0-Windows-x64-Setup.exe`.
+3. Check the SHA-256 hash against `SHA256SUMS.txt`, then run the installer.
+4. The setup uses the system WebView2 runtime; if missing, setup downloads it and requires internet access. Local playback does not require internet after setup.
+5. Optionally install [VLC x64](https://www.videolan.org/vlc/) in its standard Program Files location. Open media through M Player's native **Open files** dialog and select **VLC ↗** for additional formats. Dragged files may need to be reopened through the dialog for VLC fallback.
+6. To choose M Player as a default, open Windows Settings → Apps → Default apps and select supported file types. The installer registers associations, but does not override your choices.
 
-1. Visit the repository's [Releases](../../releases) page and select the latest development pre-release.
-2. Download `M-Player-v0.2.0-Windows-x64.zip` and extract the entire folder.
-3. Install [64-bit VLC 3.x](https://www.videolan.org/vlc/). For timeline thumbnails, optionally install [FFmpeg](https://ffmpeg.org/download.html) and add it to PATH (or place `ffmpeg.exe` next to the player).
-4. Launch `MPlayer.exe`. Keep all the files in the extracted folder together.
-
-The Windows build is **portable and unsigned**, not a standalone installer. Check the release checksums and source before running downloaded software. VLC and FFmpeg are not bundled. The VLC build and device hardware determine codec and resolution support.
-
-### Browser preview
-
-Open `index.html` in Chrome, or download the HTML asset from Releases. For online embeds, run `Run-Web-Preview.bat` with Python installed to serve the UI on localhost. You can also open the HTML with any compatible browser for local files.
-
-YouTube and Facebook embedding depends on the provider, video privacy, geographic restrictions and browser origin. Private, DRM-protected, embedding-disabled and arbitrary webpage URLs are not guaranteed to play. The source link provides a fallback to the original site.
-
-### Default player
-
-From the extracted Windows folder, run the reviewed `Register-DefaultPlayer.ps1` script in PowerShell, then select M Player manually in **Settings → Apps → Default apps**. Registration is per-user and does not override protected Windows preferences.
+The installer is unsigned. Windows may display publisher warnings. Inspect the source and checksums before running. YouTube/Facebook embeds may be blocked by privacy, DRM, origin or provider restrictions; use the source link in those cases.
 
 ## Build from source
 
-Requirements: Windows x64, Python 3.12, VLC 3.x x64. Optional FFmpeg for native thumbnails.
+Windows 10/11 x64, Rust stable (MSVC), Node.js 22, Visual Studio C++ Build Tools and WebView2 are required for development.
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe desktop.py
+npm install
+npm run dev
+npm run build -- --target x86_64-pc-windows-msvc --bundles nsis
 ```
 
-Or use `Run-Desktop.bat`. To package the executable, run `Build-Windows.bat`; output is `dist/MPlayer/MPlayer.exe` with its supporting folder.
+Installer output: `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`.
 
-### GitHub Actions release workflow
+For browser-only testing, open `web/index.html` in Chrome. No install needed; native integration is hidden in the browser.
 
-Open **Actions → Build & Publish Windows Release → Run workflow**. Leave `publish` enabled to create a pre-release after packaging, or disable it to build artifacts only. The workflow uses `VERSION` for the tag, checks Python syntax, builds a Windows x64 one-folder executable, packages the Windows ZIP and web HTML, generates SHA-256 checksums and uploads the assets. A matching `v*` tag push also triggers the workflow. Existing release tags are not overwritten by the publishing step.
+## GitHub release
 
-See [Publishing guide](docs/GitHub-Publish.md) and [Technical guide](docs/Technical-Guide.md) for details.
+See [Publishing guide](docs/GitHub-Publish.md). The included workflow builds a Windows x64 NSIS setup, web preview and SHA-256 checksums. It can publish a release automatically. Public visibility depends on repository visibility; pre-release is the default until tested.
 
 ## Technology
 
-| Layer | Technology |
-| :--- | :--- |
-| Web | HTML, CSS, JavaScript, Web Audio API |
-| Desktop | Python, PySide6 / Qt |
-| Playback | libVLC via python-vlc |
-| Frame extraction | External FFmpeg |
-| Packaging | PyInstaller, GitHub Actions |
+| Layer | Stack |
+|---|---|
+| UI | Vanilla HTML, CSS, JavaScript |
+| Desktop | Tauri 2, Rust |
+| Playback | WebView2 / HTMLMediaElement, Web Audio |
+| Additional formats | Optional external VLC |
+| Distribution | NSIS, GitHub Actions |
 
 ## Roadmap
 
-- [x] Web preview and local media playback
-- [x] Timeline hover preview and advanced audio controls
-- [x] Native playback prototype and Windows packaging workflow
-- [ ] Windows runtime and codec compatibility testing
-- [ ] Full native feature parity with web player
-- [ ] Standalone installer and automatic updates
-- [ ] Signed Windows distribution
+- [x] Tauri desktop migration source
+- [x] Preserve browser player features
+- [x] Lightweight installer workflow
+- [ ] Windows runtime validation and measured installer size
+- [ ] Integrated optional native playback engine
+- [ ] Signed installer and auto-update
 
-## Project status & licensing
+## License & credits
 
-Browser playback smoke-tested for selected local features in the earlier development build. Native Python syntax validated; the Windows executable, VLC integration, GPU decoding and default registration still require Windows testing. See [technical notes](docs/Technical-Guide.md). Public binary distribution requires reviewing third-party redistribution obligations. No project source license has been selected; see [third-party notices](docs/Third-Party.md).
+Created by **Methum TP**. A project license has not yet been selected; public visibility alone is not an open-source license. Dependencies retain their own licenses. Review [third-party notes](docs/Third-Party.md) before distribution.
 
-<div align="center">
-  <sub>Created by Methum TP · M Player · Your media. Your way.</sub>
-</div>
+<div align="center"><strong>M Player · Your media. Your way.</strong></div>

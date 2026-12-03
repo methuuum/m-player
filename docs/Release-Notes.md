@@ -1,22 +1,9 @@
-## M Player v0.2.0 — Advanced Playback
+# M Player v0.3.0 — Lightweight Tauri Edition
 
-**Development pre-release.** Separate browser and Windows native implementations.
+- Tauri 2 + Rust desktop shell replaces Python/Qt packaging.
+- Small-download NSIS strategy: shared WebView2, no bundled VLC or FFmpeg.
+- Existing player UI, hover timeline preview, local equalizer, subtitles, playlist and settings.
+- Native title bar, file picker, mini window and media file association configuration.
+- Optional VLC fallback launches the separately installed app; embedded native decoding is not included.
 
-### What's new
-- Timeline hover thumbnail previews for supported local video files.
-- Direct media URL playback and provider embeds (web) / browser fallback (native).
-- 10-band audio equalizer, audio-track selection where supported, compact mode.
-- Windows prototype: VLC playback, optional FFmpeg thumbnails, custom title bar,
-  hardware-decoding setting and optional default-player registration.
-
-### Downloads
-- **Windows x64 ZIP:** extract the complete folder and run `MPlayer.exe`.
-  Requires separately installed 64-bit VLC 3.x; FFmpeg is optional for thumbnails.
-- **Web HTML:** open in Chrome; online embeds may require an HTTP origin.
-- **SHA256SUMS.txt:** checksums of the downloadable files.
-
-### Known limitations
-Windows runtime has not yet been verified. The build is unsigned and portable,
-not an installer. Native feature parity with the web UI is incomplete. YouTube
-and Facebook embeds are subject to provider restrictions; native opens these
-webpages externally. Not all URLs, codecs or DRM-protected media will play.
+**Test release:** Windows runtime has not been verified. The actual installer size is reported in Assets. Internet may be needed during setup if WebView2 is missing. Installer is unsigned. URL embeds and codecs are provider/system dependent. See README for requirements and limitations.
